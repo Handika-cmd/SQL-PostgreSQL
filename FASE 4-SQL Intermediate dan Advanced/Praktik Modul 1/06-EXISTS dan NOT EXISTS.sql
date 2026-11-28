@@ -20,3 +20,19 @@ WHERE EXISTS(
         WHERE f.product_id = p.product_id
 )
 ORDER BY p.product_id asc;
+
+-- ============================================================
+Praktik:
+    Pertanyaan Bisnis:
+        Manajemen ingin mengetahui produk apa saja yang belum pernah tercatat dalam transaksi penjualan.
+
+SELECT
+    p.product_id,
+    p.product_name,
+    p.category
+FROM dim_produk as p
+WHERE NOT EXISTS(
+    SELECT 1
+    FROM fact_penjualan as f
+    WHERE f.product_id = p.product_id
+);
