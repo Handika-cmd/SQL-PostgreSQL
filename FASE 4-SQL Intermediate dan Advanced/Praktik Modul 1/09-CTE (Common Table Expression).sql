@@ -31,7 +31,6 @@ ORDER BY total_pendapatan DESC
 LIMIT 10;
 
 -- Praktik mandiri
--- Materi baru: CTE
 -- Pertanyaan bisnis:
 
 -- Manajemen ingin mengetahui kategori produk dengan total pendapatan tertinggi.
@@ -45,3 +44,17 @@ LIMIT 10;
 -- 6. Kelompokkan berdasarkan kategori.
 -- 7. Urutkan pendapatan dari terbesar ke terkecil.
 
+WITH data_pendapatan as(
+    SELECT p.category,
+        SUM(f.total_harga) as total_pendapatan
+    FROM dim_produk as p
+    INNER JOIN fact_penjualan as f
+        on f.product_id = p.product_id
+    GROUP BY p.category
+)
+
+SELECT
+    category,
+    total_pendapatan
+FROM data_pendapatan
+ORDER BY total_pendapatan DESC;
