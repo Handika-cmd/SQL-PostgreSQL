@@ -31,8 +31,27 @@ WHERE (
     SELECT SUM(f.qty)
     FROM fact_penjualan as f 
     WHERE f.product_id = p.product_id
-) >10
+) <10
 order by Total_Unit_terjual DESC;
+
+-- Manajemen ingin mencari produk yang memiliki total unit terjual lebih dari 15 unit.
+SELECT
+    p.product_id,
+    p.product_name,
+    p.category,
+    (
+        SELECT SUM(f.qty)
+        FROM fact_penjualan as f
+        WHERE f.product_id = p.product_id
+    ) as total_unit_terjual
+FROM dim_produk as p
+WHERE
+    (
+        SELECT SUM(f.qty)
+        FROM fact_penjualan as f
+        where f.product_id = p.product_id
+    )>=20
+ORDER BY total_unit_terjual 
 
 
 -- studi kasus bisnis:
@@ -46,9 +65,9 @@ SELECT
     p.product_name,
     p.category,
     p.selling_price
-from dim_produk as p
+FROM dim_produk as p
 WHERE p.selling_price >(
-    SELECT avg(p2.selling_price)
+    SELECT AVG(p2.selling_price)
     FROM dim_produk as p2
-    WHERE p2.category = p2.category
+    WHERE p2.category = p.category
 );
