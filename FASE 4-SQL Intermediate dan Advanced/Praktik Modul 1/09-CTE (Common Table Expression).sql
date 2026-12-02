@@ -58,3 +58,26 @@ SELECT
     total_pendapatan
 FROM data_pendapatan
 ORDER BY total_pendapatan DESC;
+
+-- ========================================================================
+-- Studi Kasus
+
+WITH detail_produk AS ( 
+	SELECT 
+		p.category,
+		sum(f.total_harga) AS total_pendapatan,
+		sum(f.qty) AS total_unit_terjual,
+		count(*) AS jumlah_transaksi
+	FROM dim_produk AS p
+	INNER JOIN fact_penjualan AS f
+		ON f.product_id = p.product_id
+	GROUP BY p.category
+)
+
+SELECT 
+	category,
+	total_pendapatan,
+	total_unit_terjual,
+	jumlah_transaksi
+FROM detail_produk
+ORDER BY total_pendapatan DESC, total_unit_terjual , jumlah_transaksi DESC;
