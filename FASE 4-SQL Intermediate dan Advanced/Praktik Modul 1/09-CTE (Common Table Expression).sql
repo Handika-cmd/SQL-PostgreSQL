@@ -61,7 +61,9 @@ ORDER BY total_pendapatan DESC;
 
 -- ========================================================================
 -- Studi Kasus
-
+-- Pertanyaan bisnis:
+        -- Manajemen ingin mengetahui total pendapatan, jumlah unit terjual, dan jumlah transaksi pada setiap kategori produk.
+        
 WITH detail_produk AS ( 
 	SELECT 
 		p.category,
