@@ -60,7 +60,14 @@ SELECT
     round(
         (pk.total_pendapatan::NUMERIC/
         pp.total_pendapatan_perusahaan)*100,2
-    ) as Presentase_kontribusi
+    ) as Presentase_kontribusi,
+	CASE 
+		WHEN (pk.total_pendapatan::NUMERIC/
+        pp.total_pendapatan_perusahaan)*100 >=20 THEN  'Kontribusi Tinggi'
+		WHEN (pk.total_pendapatan::NUMERIC/
+        pp.total_pendapatan_perusahaan)*100 >=15 THEN 'Kontribusi Sedang'
+		ELSE  'Kontribusi Rendah'
+	END as Status_Kontribusi
 FROM pendapatan_kategori as pk
 CROSS JOIN pendapatan_perusahaan as pp
 ORDER BY total_pendapatan DESC;
