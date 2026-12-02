@@ -31,3 +31,36 @@ FROM pendapatan_kategori AS pk
 INNER JOIN volume_transaksi AS vt
 	ON pk.category = vt.category
 ORDER BY total_pendapatan DESC;
+
+
+-- Challengen level 2:
+--	Studi Kasus:
+--		Manajemen ingin mengetahui kontribusi pendapatan setiap kategori 
+--		terhadap keseluruhan pendapatan perusahaan.
+
+WITH pendapatan_kategori as (
+    SELECT
+        p.category,
+        SUM(f.total_harga) as total_pendapatan
+    FROM dim_produk as p
+    INNER JOIN fact_penjualan as f
+        on f.product_id = p.product_id
+    GROUP BY p.category
+),
+
+pendapatan_perusahaan as( 
+    SELECT
+        sum(total_harga) as total_pendapatan_perusahaan
+    FROM fact_penjualan
+)
+
+SELECT
+    pk.category,
+    pk.total_pendapatan,
+    round(
+        (pk.total_pendapatan::NUMERIC/
+        pp.total_pendapatan_perusahaan)*100,2
+    ) as Presentase_kontribusi
+FROM pendapatan_kategori as pk
+CROSS JOIN pendapatan_perusahaan as pp
+ORDER BY total_pendapatan DESC;
