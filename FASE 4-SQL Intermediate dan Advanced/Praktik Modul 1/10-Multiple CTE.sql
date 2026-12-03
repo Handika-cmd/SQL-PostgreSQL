@@ -32,7 +32,10 @@ INNER JOIN volume_transaksi AS vt
 	ON pk.category = vt.category
 ORDER BY total_pendapatan DESC;
 
-
+-- =================================================================================================
+-- =================================================================================================
+-- =================================================================================================
+-- =================================================================================================
 -- Challengen level 2:
 --	Studi Kasus:
 --		Manajemen ingin mengetahui kontribusi pendapatan setiap kategori 
@@ -71,3 +74,51 @@ SELECT
 FROM pendapatan_kategori as pk
 CROSS JOIN pendapatan_perusahaan as pp
 ORDER BY total_pendapatan DESC;
+
+-- =============================================================================
+-- =============================================================================
+--Studi Kasus Bisnis:
+--kontribusi pendapatan setiap sales terhadap keseluruhan pendapatan perusahaan.
+
+
+WITH pendapatan_sales AS (
+SELECT 
+	s.sales_name,
+	sum(f.total_harga) AS total_pendapatan
+FROM dim_sales AS s
+INNER JOIN fact_penjualan AS f
+	ON f.sales_id = s.sales_id
+GROUP BY s.sales_name
+),
+
+pendapatan_perusahaan AS (
+SELECT 
+	sum(total_harga) AS total_pendapatan_perusahaan
+FROM fact_penjualan
+),
+
+kontribusi_sales as(
+SELECT
+	ps.sales_name,
+	ps.total_pendapatan,
+	round(
+		(ps.total_pendapatan::NUMERIC/pp.total_pendapatan_perusahaan)*100,2
+	) AS persentase_kontribusi
+FROM pendapatan_sales AS ps
+CROSS JOIN pendapatan_perusahaan AS pp
+)
+
+SELECT
+	sales_name,
+	total_pendapatan,
+	persentase_kontribusi,
+	CASE 
+		WHEN persentase_kontribusi >= 1.50 THEN 'Kontribusi Sangat Tinggi'
+		WHEN persentase_kontribusi >= 0.70 THEN 'Kontribusi Tinggi'
+		WHEN persentase_kontribusi >= 0.30 THEN 'Kontribusi Sedang'
+		WHEN persentase_kontribusi >= 0.10 THEN 'Kontribusi Rendah'
+		ELSE 'Kontribusi Sangat Rendah'
+	END AS status_kontribusi
+	
+FROM kontribusi_sales
+ORDER BY persentase_kontribusi DESC;
