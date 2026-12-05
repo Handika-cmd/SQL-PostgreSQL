@@ -122,3 +122,77 @@ SELECT
 	
 FROM kontribusi_sales
 ORDER BY persentase_kontribusi DESC;
+
+
+
+-- Manajemen ingin mengetahui performa setiap sales berdasarkan:
+-- - Total pendapatan.
+-- - Jumlah transaksi.
+-- - Rata-rata nilai transaksi.
+-- - Persentase kontribusi pendapatan.
+
+WITH pendapatan_sales as (
+	SELECT
+		s.sales_id,
+		s.sales_name,
+		sum(f.total_harga) AS total_pendapatan,
+		COUNT(f.transaksi_id) AS jumlah_transaksi,
+		(
+			SELECT round(AVG(data_transaksi.total_pertransaksi)::numeric,2)
+			FROM(
+				SELECT
+					f2.sales_id,
+					sum(total_harga) as total_pertransaksi
+				FROM fact_penjualan AS f2
+				WHERE f2.sales_id = s.sales_id
+				group by f2.sales_id
+			) as data_transaksi
+		) as Rata_rata_nilai_transaksi
+	FROM dim_sales AS s
+	INNER JOIN fact_penjualan as f
+		on f.sales_id = s.sales_id
+	GROUP BY
+		s.sales_id,
+		s.sales_name
+),
+
+pendapatan_perusahaan AS(
+	SELECT
+		SUM(total_harga) AS total_pendapatan_perusahaan
+	FROM fact_penjualan
+),
+
+kontribusi_sales AS (
+	SELECT
+		ps.sales_id,
+		ps.sales_name,
+		ps.total_pendapatan,
+		ps.jumlah_transaksi,
+		ps.Rata_rata_nilai_transaksi,
+		round(AVG(ps.total_pendapatan::NUMERIC/pp.total_pendapatan_perusahaan)*100,2
+		) AS persentase_kontribusi
+	FROM pendapatan_sales AS ps
+	CROSS JOIN pendapatan_perusahaan AS pp
+	GROUP BY 
+		ps.sales_id,
+		ps.sales_name,
+		ps.total_pendapatan,
+		ps.jumlah_transaksi,
+		ps.Rata_rata_nilai_transaksi
+)
+
+SELECT
+	sales_name,
+	total_pendapatan,
+	jumlah_transaksi,
+	Rata_rata_nilai_transaksi,
+	persentase_kontribusi
+FROM kontribusi_sales
+GROUP BY
+	sales_id,
+	sales_name,
+	total_pendapatan,
+	jumlah_transaksi,
+	Rata_rata_nilai_transaksi,
+	persentase_kontribusi
+ORDER BY persentase_kontribusi desc;
