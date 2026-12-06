@@ -6,3 +6,11 @@ Window function selalu memakai klausa OVER() untuk menentukan cakupan baris yang
 • ORDER BY (di dalam OVER()): Mengatur urutan baris di dalam jendela sebelum fungsi dijalankan.
 
 Kesimpulan: GROUP BY menggabungkan baris berdasarkan kelompok, sedangkan Window Functions menghitung nilai berdasarkan kelompok tanpa menghilangkan baris detail.
+
+OVER() adalah bagian yang menentukan jendela data untuk perhitungan Window Functions.
+Contoh:
+SELECT
+    transaksi_id,
+    qty,
+    SUM(qty) OVER() AS total_unit_perusahaan
+FROM fact_penjualan;
