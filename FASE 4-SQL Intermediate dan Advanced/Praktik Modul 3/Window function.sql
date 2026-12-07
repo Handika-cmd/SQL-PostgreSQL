@@ -88,7 +88,6 @@ FROM fact_penjualan
 -- ================================================================================================
 -- ================================================================================================
 -- Praktik 04 — Kombinasi beberapa Window Functions
--- Sekarang kita naik sedikit tingkat kesulitannya.
 
 -- Studi kasus bisnis:
 -- Manajemen ingin melihat performa setiap sales berdasarkan detail transaksi, sekaligus mengetahui total unit, rata-rata unit, dan jumlah baris transaksi masing-masing sales.
@@ -106,3 +105,46 @@ SELECT
 		PARTITION BY sales_id
 	) AS Jumlah_transaksi
 FROM fact_penjualan;
+
+
+-- ====================================================================================================
+-- ====================================================================================================
+-- Praktik 05 - Kombinasi dua materi WF + CTE
+
+-- Studi Kasus:
+-- Manajemen ingin melihat total pendapatan setiap sales beserta persentase kontribusinya terhadap keseluruhan pendapatan perusahaan.
+
+-- Kita akan menggunakan:
+-- - CTE untuk menghitung pendapatan setiap sales.
+-- - SUM() OVER() untuk menghitung total pendapatan perusahaan.
+-- - Perhitungan persentase kontribusi.
+-- Ini penting karena pola tersebut sering digunakan untuk membuat analisis performa sales dan KPI bisnis.
+
+WITH pendapatan_sales AS (
+    SELECT
+        s.sales_id,
+        s.sales_name,
+        SUM(f.total_harga) AS total_pendapatan_persales
+    FROM dim_sales AS s
+    INNER JOIN fact_penjualan AS f
+        ON f.sales_id = s.sales_id
+    GROUP BY
+        s.sales_id,
+        s.sales_name
+)
+
+SELECT
+    sales_id,
+    sales_name,
+    total_pendapatan_persales,
+
+    SUM(total_pendapatan_persales) OVER()
+        AS total_pendapatan_perusahaan,
+
+    ROUND(
+        total_pendapatan_persales::numeric
+        / SUM(total_pendapatan_persales) OVER() * 100,
+        2
+    ) AS persentase_kontribusi
+
+FROM pendapatan_sales;
