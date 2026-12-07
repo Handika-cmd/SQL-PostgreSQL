@@ -84,3 +84,25 @@ SELECT
 		PARTITION BY sales_id
 	) AS qty_terbesar
 FROM fact_penjualan
+
+-- ================================================================================================
+-- ================================================================================================
+-- Praktik 04 — Kombinasi beberapa Window Functions
+-- Sekarang kita naik sedikit tingkat kesulitannya.
+
+-- Studi kasus bisnis:
+-- Manajemen ingin melihat performa setiap sales berdasarkan detail transaksi, sekaligus mengetahui total unit, rata-rata unit, dan jumlah baris transaksi masing-masing sales.
+SELECT
+	sales_id,
+	transaksi_id,
+	qty,
+	sum(qty) OVER(
+		PARTITION BY sales_id
+	) AS total_qty_sales,
+	AVG(qty) OVER(
+		PARTITION BY sales_id
+	) AS Rata_rata_qty_sales,
+	count(*) OVER(
+		PARTITION BY sales_id
+	) AS Jumlah_transaksi
+FROM fact_penjualan;
