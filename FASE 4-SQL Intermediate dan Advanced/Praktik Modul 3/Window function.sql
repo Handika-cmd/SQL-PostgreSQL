@@ -44,8 +44,9 @@ SELECT
 		) AS avg_qty
 FROM fact_penjualan
 
--- ===========================================================================
--- ===========================================================================
+-- =============================================================================================
+-- =============================================================================================
+-- praktik 01
 -- Studi kasus bisnis:
 -- Perusahaan ingin mengetahui rata-rata jumlah unit yang terjual pada setiap baris transaksi oleh masing-masing sales.
 SELECT
@@ -55,4 +56,18 @@ SELECT
 	avg(qty) over(
 		PARTITION BY sales_id
 		)
+FROM fact_penjualan
+
+-- =============================================================================================
+-- =============================================================================================
+-- Parktik 02-COUNT() OVER()
+-- Studi Kasus Bisnis:
+-- Perusahaan ingin mengetahui berapa banyak baris transaksi yang dimiliki setiap sales, sambil tetap menampilkan detail transaksinya.
+SELECT 
+	sales_id,
+	transaksi_id,
+	qty,
+	count(*) over(
+		PARTITION BY sales_id
+	) AS jumlah_baris_transaksi_sales
 FROM fact_penjualan
