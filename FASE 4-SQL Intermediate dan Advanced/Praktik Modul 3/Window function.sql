@@ -71,3 +71,16 @@ SELECT
 		PARTITION BY sales_id
 	) AS jumlah_baris_transaksi_sales
 FROM fact_penjualan
+
+-- Praktik 03-MIN() MAX() OVER()
+-- Studi Kasus Bisnis:
+-- Perusahaan ingin mengetahui quantity terkecil dan terbesar yang pernah terjual oleh setiap sales.
+SELECT
+	sales_id,
+	min(qty) over(
+		PARTITION BY sales_id
+	) AS qty_terkecil,
+	max(qty) OVER(
+		PARTITION BY sales_id
+	) AS qty_terbesar
+FROM fact_penjualan
