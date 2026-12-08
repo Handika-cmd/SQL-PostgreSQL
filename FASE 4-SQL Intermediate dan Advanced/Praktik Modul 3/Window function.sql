@@ -120,6 +120,7 @@ FROM fact_penjualan;
 -- - Perhitungan persentase kontribusi.
 -- Ini penting karena pola tersebut sering digunakan untuk membuat analisis performa sales dan KPI bisnis.
 
+
 WITH pendapatan_sales AS (
     SELECT
         s.sales_id,
@@ -147,4 +148,5 @@ SELECT
         2
     ) AS persentase_kontribusi
 
-FROM pendapatan_sales;
+FROM pendapatan_sales
+ORDER BY persentase_kontribusi DESC;
