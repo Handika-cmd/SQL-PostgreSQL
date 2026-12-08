@@ -121,32 +121,25 @@ FROM fact_penjualan;
 -- Ini penting karena pola tersebut sering digunakan untuk membuat analisis performa sales dan KPI bisnis.
 
 
-WITH pendapatan_sales AS (
-    SELECT
-        s.sales_id,
-        s.sales_name,
-        SUM(f.total_harga) AS total_pendapatan_persales
-    FROM dim_sales AS s
-    INNER JOIN fact_penjualan AS f
-        ON f.sales_id = s.sales_id
-    GROUP BY
-        s.sales_id,
-        s.sales_name
+WITH pendapatan_sales AS(
+	SELECT 
+		s.sales_id,
+		s.sales_name,
+		SUM(f.total_harga) AS total_pendapatan
+	FROM dim_sales as s
+	INNER JOIN fact_penjualan as f
+		ON f.sales_id = s.sales_id
+	GROUP BY
+		s.sales_id,
+		s.sales_name
 )
 
 SELECT
-    sales_id,
-    sales_name,
-    total_pendapatan_persales,
-
-    SUM(total_pendapatan_persales) OVER()
-        AS total_pendapatan_perusahaan,
-
-    ROUND(
-        total_pendapatan_persales::numeric
-        / SUM(total_pendapatan_persales) OVER() * 100,
-        2
-    ) AS persentase_kontribusi
-
+	sales_id,
+	sales_name,
+	total_pendapatan,
+	SUM(total_pendapatan) OVER() AS pendapatan_perusahaan,
+	round(
+		total_pendapatan::NUMERIC/SUM(total_pendapatan) OVER()*100,2
+	) AS persentase_kontribusi
 FROM pendapatan_sales
-ORDER BY persentase_kontribusi DESC;
