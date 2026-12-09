@@ -30,3 +30,10 @@ Dalam Kompetisi produk yang sama nilainya harus sama ranknya, namun peringkat be
 
 jadi:
 RANK() → nilai sama mendapatkan peringkat sama, tetapi peringkat berikutnya bisa melompat.
+==================================================================
+
+3. DENSE_RANK()
+Bagaimana jika kita ingin produk dengan pendapatan sama mendapatkan ranking yang sama, tetapi tidak ingin ada ranking yang dilewati?
+Di sinilah DENSE_RANK() digunakan.
+
+DENSE_RANK() → ranking berikutnya berurutan tanpa lompatan.
