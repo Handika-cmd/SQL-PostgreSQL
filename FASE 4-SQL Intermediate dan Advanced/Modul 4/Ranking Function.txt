@@ -1,0 +1,25 @@
+Materi ini penting untuk pekerjaan Data Analyst karena sering digunakan untuk membuat peringkat penjualan, Top 10 produk, ranking sales, dan evaluasi performa bisnis.
+
+Ada tiga fungsi utama
+1. ROW_NUMBER()
+2. RANK()
+3. DENSE_RANK()
+==================================================================
+
+1. ROW_NUMBER()
+ROW_NUMBER() memberikan nomor urut unik untuk setiap baris.
+
+Bagaimana kalau ada nilai yang sama?
+ROW_NUMBER() tetap memberikan ranking berbeda untuk Andi dan Citra, meskipun pendapatannya sama.
+
+Urutan di antara nilai yang sama bisa tidak konsisten jika tidak ada kolom tambahan sebagai penentu urutan. Kita bisa menambahkan sales_id sebagai tie-breaker.
+
+Sintaks yang perlu diingat:
+ROW_NUMBER() OVER(
+    ORDER BY nama_kolom DESC
+)
+============================
+- ROW_NUMBER() = memberikan nomor unik.
+- OVER() = menentukan aturan ranking.
+- ORDER BY = menentukan urutan peringkat.
+- DESC = nilai terbesar mendapatkan nomor 1.
