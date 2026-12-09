@@ -23,3 +23,10 @@ ROW_NUMBER() OVER(
 - OVER() = menentukan aturan ranking.
 - ORDER BY = menentukan urutan peringkat.
 - DESC = nilai terbesar mendapatkan nomor 1.
+==================================================================
+
+2. RANK()
+Dalam Kompetisi produk yang sama nilainya harus sama ranknya, namun peringkat berikutnya dilewati contoh saya dan Ririn mendapatkan nilai yang sama maka juara tingkat dua yang sama tpi ketika Rahmat peringkat 3 menjadi 4.
+
+jadi:
+RANK() → nilai sama mendapatkan peringkat sama, tetapi peringkat berikutnya bisa melompat.
