@@ -18,6 +18,7 @@ rank_kategori AS (
 		product_id,
 		product_name,
 		category,
+        pendapatan,
 		DENSE_RANK() OVER(
 			PARTITION BY category
 			ORDER BY pendapatan
@@ -30,6 +31,7 @@ SELECT
 	product_id,
 	product_name,
 	category,
+    pendapatan,
 	ranking_kategori
 FROM rank_kategori
 WHERE ranking_kategori <=3;
