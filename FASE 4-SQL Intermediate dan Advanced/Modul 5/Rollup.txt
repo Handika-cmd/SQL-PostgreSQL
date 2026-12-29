@@ -1,0 +1,9 @@
+Apa itu ROLLUP?
+ROLLUP adalah fitur SQL untuk menghasilkan agregasi secara bertingkat (hierarkis), mulai dari kelompok paling detail sampai total keseluruhan.
+
+Bayangkan perusahaan ingin melihat pendapatan berdasarkan:
+1. Kategori produk.
+2. Subkategori produk.
+3. Total keseluruhan perusahaan.
+Dengan ROLLUP, kita bisa mendapatkan ketiga tingkat ringkasan tersebut dalam satu query.
+
