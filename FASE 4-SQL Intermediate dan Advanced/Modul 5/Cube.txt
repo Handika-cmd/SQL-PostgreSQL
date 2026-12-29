@@ -1,0 +1,29 @@
+CUBE adalah fitur SQL untuk menghasilkan seluruh kombinasi agregasi dari kolom yang ditentukan, termasuk subtotal dan grand total.
+
+Perbedaannya dengan ROLLUP:
+- ROLLUP menghasilkan agregasi berdasarkan hierarki kolom.
+- CUBE menghasilkan seluruh kombinasi pengelompokan kolom.
+
+contoh studi kasus:
+--perusahaan ingin menganalisis pendapatan berdasarkan dua dimensi:
+--- category
+--- channel
+--Manajemen ingin mengetahui:
+--1. Pendapatan setiap kombinasi kategori dan channel.
+--2. Pendapatan setiap kategori.
+--3. Pendapatan setiap channel.
+--4. Total pendapatan perusahaan.
+
+SELECT 
+	p.category,
+	f.channel,
+	sum(f.total_harga) AS pendapatan
+FROM dim_produk AS p
+INNER JOIN fact_penjualan AS f
+	ON p.product_id = f.product_id
+GROUP BY CUBE (
+	p.category,
+	f.channel
+);
+
+ORDER BY pendapatan;
