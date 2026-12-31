@@ -3,3 +3,13 @@ Materi ini penting untuk Data Analyst karena banyak pertanyaan bisnis berkaitan 
 - Bulan apa yang menghasilkan pendapatan tertinggi?
 - Bagaimana perbandingan penjualan tahun 2025 dan 2026?
 - Apakah penjualan meningkat atau menurun dari bulan sebelumnya?
+
+DATE_TRUNC()
+1. Apa itu DATE_TRUNC()?
+DATE_TRUNC() adalah fungsi PostgreSQL untuk memotong bagian waktu berdasarkan tingkat periode tertentu.
+
+Contohnya:
+- Mengelompokkan tanggal berdasarkan bulan.
+- Mengelompokkan tanggal berdasarkan tahun.
+- Mengelompokkan tanggal berdasarkan kuartal.
+
