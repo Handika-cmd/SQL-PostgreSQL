@@ -1,0 +1,5 @@
+Materi ini penting untuk Data Analyst karena banyak pertanyaan bisnis berkaitan dengan waktu, misalnya:
+- Berapa pendapatan perusahaan setiap bulan?
+- Bulan apa yang menghasilkan pendapatan tertinggi?
+- Bagaimana perbandingan penjualan tahun 2025 dan 2026?
+- Apakah penjualan meningkat atau menurun dari bulan sebelumnya?
